@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo PDF - Pescadería José Luis Holguín</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.5;
+            color: #333;
+            background: #ffffff;
+            font-size: 14px;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 21cm;
+            margin: 0 auto;
+            background: white;
+        }
+
+        /* Header Page */
+        .header-page {
+            page-break-after: always;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, #0d1421 0%, #1a237e 50%, #283593 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 20px;
+            padding: 10px;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .company-name {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #ff6b35;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #ff6b35;
+        }
+
+        .experience-section {
+            background: rgba(38, 50, 56, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .experience-section h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .experience-section p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Product Pages */
+        .product-page {
+            page-break-before: always;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            height: 100vh;
+            align-items: center;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px solid #1a237e;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-header {
+            background: linear-gradient(135deg, #0d1421 0%, #1a237e 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .product-measure {
+            font-size: 13px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .product-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 200px;
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .no-image {
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .product-footer {
+            background: linear-gradient(135deg, #263238 0%, #37474f 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff6b35;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .price-label {
+            font-size: 12px;
+            margin-top: 3px;
+            opacity: 0.9;
+        }
+
+        /* Footer Page */
+        .footer-page {
+            page-break-before: always;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0d1421 0%, #263238 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .certifications {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .footer-content {
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        .footer-content p {
+            margin-bottom: 15px;
+        }
+
+        .copyright {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-top: 40px;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            
+            .page-container {
+                max-width: none;
+            }
+            
+            .header-page, 
+            .product-page, 
+            .footer-page,
+            .product-header, 
+            .product-footer, 
+            .experience-section,
+            .contact-item {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+
+            .product-page {
+                background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header Page -->
+        <div class="header-page">
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="https://res.cloudinary.com/drbromesx/image/upload/v1754546724/Captura_de_pantalla_2025-08-07_010441_juxbwl.png" alt="Logo Pescadería José Luis Holguín">
+                </div>
+                <h1 class="company-name">Pescadería y Mariscos<br>José Luis Holguín</h1>
+                <p class="tagline">Producto fresco de calidad • Más de 20 años de experiencia</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <strong>📱 Teléfonos</strong>
+                    0980415136<br>0939099359
+                </div>
+                <div class="contact-item">
+                    <strong>📧 Email</strong>
+                    joseholguin1981@gmail.com
+                </div>
+                <div class="contact-item">
+                    <strong>📍 Dirección</strong>
+                    Santa Elena - La Libertad<br>Ecuador
+                </div>
+                <div class="contact-item">
+                    <strong>🏨 Clientes</strong>
+                    Clubes, hoteles y<br>restaurantes del país
+                </div>
+            </div>
+
+            <div class="experience-section">
+                <h3>Negocio Transgeneracional</h3>
+                <p>Con más de 20 años de experiencia en el mercado, ofrecemos los mejores precios del mercado con producto fresco de calidad garantizada.</p>
+            </div>
+        </div>
+
+        <!-- Product Pages (2 per page) -->
+        <div class="product-page">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Atún Entero</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1754543560/Captura_de_pantalla_2025-08-07_001215_hebeq4.png" alt="Atún Entero">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$8.50</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Atún Lomo</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1754544336/40470298_1038385649676130_985941163527399791_n_k2kg4d.jpg" alt="Atún Lomo">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$10.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-page">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Calamar Baby Tubo</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1753981110/Captura_de_pantalla_2025-07-31_115151_exslgl.png" alt="Calamar Baby Tubo">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$14.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Concha Scallop</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1753937846/Concha.Scallop_kl9rbg.jpg" alt="Concha Scallop">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$12.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-page">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Corvina Entera</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1755116382/Captura_de_pantalla_2025-08-13_151820_n3bcto.png" alt="Corvina Entera">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$8.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Corvina para Plato</div>
+                        <div class="product-measure">Por Unidad</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1754543778/Captura_de_pantalla_2025-08-07_001552_m7lnh9.png" alt="Corvina para Plato">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$5.50</div>
+                        <div class="price-label">Precio por unidad</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-page">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Langostino</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1753917609/Captura_de_pantalla_2024-03-20_145038_pznmud.png" alt="Langostino">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$18.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Lenguado Filete</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1754543194/Captura_de_pantalla_2025-08-07_000612_b29dfv.png" alt="Lenguado Filete">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$13.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-page">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Pargo Entero</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1755119214/Captura_de_pantalla_2025-08-13_160616_jpual0.png" alt="Pargo Entero">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$8.50</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Pez Espada Filete</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1755116673/Captura_de_pantalla_2025-08-13_152419_kmuufg.png" alt="Pez Espada Filete">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$11.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-page">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Pez Picudo Filete</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1755116525/Captura_de_pantalla_2025-08-13_152141_kmjv9z.png" alt="Pez Picudo Filete">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$12.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Pez Trompeta Filete</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1753917667/Captura_de_pantalla_2025-07-30_172611_s0ieu9.png" alt="Pez Trompeta Filete">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$7.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-page">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Pulpo Limpio</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1753937846/Captura_de_pantalla_2024-10-02_170133_cpvkry.png" alt="Pulpo Limpio">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$13.50</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Robalo Entero</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1753917630/Captura_de_pantalla_2024-03-20_141817_ocuvi5.png" alt="Robalo Entero">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$10.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-page">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">Wahoo Filete</div>
+                        <div class="product-measure">Por Kilogramo</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-image-container">
+                            <div class="product-image">
+                                <img src="https://res.cloudinary.com/drbromesx/image/upload/v1755116863/Captura_de_pantalla_2025-08-13_152723_lxtrp9.png" alt="Wahoo Filete">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$10.00</div>
+                        <div class="price-label">Precio por kilogramo</div>
+                    </div>
+                </div>
+
+                <div class="product-card" style="background: transparent; border: none; box-shadow: none;">
+                    <!-- Espacio vacío para completar la grilla -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Page -->
+        <div class="footer-page">
+            <div class="certifications">
+                Trabajamos según las normas internacionales:<br>
+                BPM • ISO 9001 • ISO 14001 • ISO 45001
+            </div>
+            
+            <div class="footer-content">
+                <p><strong>Pescadería y Mariscos José Luis Holguín</strong></p>
+                <p>Producto fresco de calidad garantizada</p>
+                <p>Más de 20 años de experiencia</p>
+                <p>Santa Elena - La Libertad, Ecuador</p>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Pescadería y Mariscos José Luis Holguín</p>
+                <p>Todos los derechos reservados</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Botón para descargar PDF automáticamente
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                window.print();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
